@@ -2,6 +2,9 @@
 
 Full-stack prototype featuring JWT authentication, a vitals monitoring dashboard with abnormal threshold alerts and charts, simulated wearable sync, emergency SOS alerts, and home nurse booking.
 
+## Live Deployment
+- **Frontend (App):** https://medi-dashboard-lyart.vercel.app/
+
 ## Project Structure
 
 ```
