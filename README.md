@@ -26,6 +26,7 @@ Jeevaya_Care_Take_Home/
 │   │   └── pages/            # AuthPage (/login, /register), DashboardPage (/dashboard, /home)
 │   ├── .env.example
 │   └── vite.config.js
+├── screenshots/              # Frontend preview screenshots
 └── vitals_seed.json
 ```
 
@@ -76,3 +77,14 @@ npm run dev
 ## Architectural Notes
 - **Cross-server deployability**: `frontend/src/config/env.js` reads `VITE_API_BASE_URL` so the frontend can point to any deployed backend URL without code changes. `authMiddleware` accepts both HTTP-only cookies and `Authorization: Bearer` headers.
 - **Elderly accessibility**: High-contrast surfaces, `17px` base typography, 46px+ button targets, explicit red/amber abnormal alerts (`heartRateBpm > 100` or `spo2Percent < 94`), and an ECG heartbeat login transition.
+
+## Screenshots
+
+### Login & Registration
+![Login](./screenshots/login.png)
+
+### Vitals Monitor Dashboard
+![Vitals Dashboard](./screenshots/dashboard.png)
+
+### Emergency SOS & Nurse Booking
+![Nurse Booking & SOS](./screenshots/nurse-booking.png)
