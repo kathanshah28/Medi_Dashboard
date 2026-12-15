@@ -23,11 +23,24 @@ const app = express()
 //middleware
 
 
+const allowedOrigins = process.env.CORS_ORIGIN
+    ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim()).filter(Boolean)
+    : null;
+
 app.use(express.json())           //body parser to json
 app.use(cors({
-    origin: process.env.CORS_ORIGIN || true,
+    origin: allowedOrigins && allowedOrigins.length > 0 ? allowedOrigins : true,
     credentials: true
 }))                               //access backend from frontend with credentials
+
+app.use(async (req, res, next) => {
+    try {
+        await connectDB();
+        next();
+    } catch (error) {
+        next(new ApiError(500, "Database connection failed."));
+    }
+});
 
 
 app.get('/api/v1/', (req, res) => {
@@ -69,15 +82,19 @@ app.use((err, req, res, next) => {
 })
 
 
-// DB connection
+// DB connection (local server mode only; Vercel invokes the exported app per request)
 
-connectDB().then(() => {
-    app.on("error", (error) => {
-        console.log("Failed to establish connection between app and database.", error)
+if (!process.env.VERCEL) {
+    connectDB().then(() => {
+        app.on("error", (error) => {
+            console.log("Failed to establish connection between app and database.", error)
+        })
+        app.listen(process.env.PORT || 3000, () => {
+            console.log(`Server started at port ${process.env.PORT}`)
+        })
+    }).catch((err) => {
+        console.log("database connection failed", err)
     })
-    app.listen(process.env.PORT || 3000, () => {
-        console.log(`Server started at port ${process.env.PORT}`)
-    })
-}).catch((err) => {
-    console.log("database connection failed", err)
-})    
+}
+
+export default app;
